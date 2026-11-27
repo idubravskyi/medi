@@ -113,3 +113,244 @@ const ENERGY_WRITE=[
 ];
 
 const ENERGY_OPTION_UK={"Els canvis": "Зміни", "El seu color": "Її колір", "El seu pes": "Її вага", "Canvi forçat": "Вимушена зміна", "Canvi espontani": "Самовільна зміна", "Sí, utilitza energia que ja té": "Так, використовує вже наявну енергію", "No, passa sense energia": "Ні, відбувається без енергії", "Del calent al més fred": "Від гарячого до холоднішого", "Del fred al més calent, tota sola": "Від холодного до гарячішого, самовільно", "Es transforma": "Перетворюється", "Es transporta": "Переноситься", "Es destrueix": "Знищується", "Es transfereix": "Передається", "Es crea": "Виникає", "Desapareix": "Зникає", "Apareix del no-res": "Виникає з нічого", "Llum i energia tèrmica": "Світло й теплова енергія", "Només energia química": "Лише хімічна енергія", "Cap canvi": "Жодної зміни", "Passa a l’entorn i es transforma": "Переходить у довкілля й перетворюється", "Deixa d’existir": "Перестає існувати", "Es crea de nou": "Виникає знову", "No, veiem els seus efectes": "Ні, ми бачимо її дію", "Sí, sempre és blava": "Так, вона завжди синя", "Altres objectes en perden": "Інші предмети її втрачають", "L’energia apareix del no-res": "Енергія виникає з нічого", "Perquè es degrada i no tota és aprofitable": "Бо вона деградує й не вся придатна для використання", "Perquè sempre desapareix": "Бо вона завжди зникає", "Transfereix més energia": "Передає більше енергії", "No transfereix energia": "Не передає енергію", "La posició": "Положення", "Sempre la substància": "Завжди речовина", "Té més energia per la seva posició": "Має більше енергії завдяки положенню", "No té energia fins que toca el terra": "Не має енергії, доки не торкнеться землі"};
+
+
+const ENERGY_DEFINITIONS=[
+  {
+    "id": "def-energia",
+    "q": "Defineix: L’energia",
+    "qu": "Дай визначення: Енергія",
+    "answer": "És la capacitat de canviar i de produir canvis.",
+    "answerUk": "Це здатність змінюватися та спричиняти зміни.",
+    "points": [
+      [
+        "Capacitat de canviar",
+        "Здатність змінюватися"
+      ],
+      [
+        "Produir canvis en altres objectes",
+        "Спричиняти зміни в інших предметах"
+      ]
+    ]
+  },
+  {
+    "id": "def-canvi",
+    "q": "Defineix: Un canvi",
+    "qu": "Дай визначення: Зміна",
+    "answer": "És quan una propietat, el moviment o la posició d’un objecte és diferent d’abans.",
+    "answerUk": "Це коли властивість, рух або положення предмета відрізняються від попередніх.",
+    "points": [
+      [
+        "Una diferència respecte d’abans",
+        "Відмінність від попереднього стану"
+      ],
+      [
+        "Pot canviar una propietat, el moviment o la posició",
+        "Може змінитися властивість, рух або положення"
+      ]
+    ]
+  },
+  {
+    "id": "def-forcat",
+    "q": "Defineix: Un canvi forçat",
+    "qu": "Дай визначення: Вимушена зміна",
+    "answer": "És un canvi que passa quan un objecte rep energia.",
+    "answerUk": "Це зміна, що відбувається, коли предмет отримує енергію.",
+    "points": [
+      [
+        "L’objecte rep energia per canviar",
+        "Предмет отримує енергію для зміни"
+      ]
+    ]
+  },
+  {
+    "id": "def-espontani",
+    "q": "Defineix: Un canvi espontani",
+    "qu": "Дай визначення: Самовільна зміна",
+    "answer": "És un canvi que utilitza l’energia que l’objecte ja té.",
+    "answerUk": "Це зміна, яка використовує енергію, яку предмет уже має.",
+    "points": [
+      [
+        "Utilitza l’energia que ja té",
+        "Використовує вже наявну енергію"
+      ]
+    ]
+  },
+  {
+    "id": "def-mecanica",
+    "q": "Defineix: Energia mecànica",
+    "qu": "Дай визначення: Механічна енергія",
+    "answer": "És l’energia del moviment i de la posició.",
+    "answerUk": "Це енергія руху та положення.",
+    "points": [
+      [
+        "Moviment i posició",
+        "Рух і положення"
+      ]
+    ]
+  },
+  {
+    "id": "def-termica",
+    "q": "Defineix: Energia tèrmica",
+    "qu": "Дай визначення: Теплова енергія",
+    "answer": "Està relacionada amb la temperatura dels objectes.",
+    "answerUk": "Вона пов’язана з температурою предметів.",
+    "points": [
+      [
+        "Relacionada amb la temperatura",
+        "Пов’язана з температурою"
+      ]
+    ]
+  },
+  {
+    "id": "def-sonora",
+    "q": "Defineix: Energia sonora",
+    "qu": "Дай визначення: Звукова енергія",
+    "answer": "És l’energia associada al so.",
+    "answerUk": "Це енергія, пов’язана зі звуком.",
+    "points": [
+      [
+        "Associada al so",
+        "Пов’язана зі звуком"
+      ]
+    ]
+  },
+  {
+    "id": "def-luminica",
+    "q": "Defineix: Energia lumínica",
+    "qu": "Дай визначення: Світлова енергія",
+    "answer": "És l’energia associada a la llum.",
+    "answerUk": "Це енергія, пов’язана зі світлом.",
+    "points": [
+      [
+        "Associada a la llum",
+        "Пов’язана зі світлом"
+      ]
+    ]
+  },
+  {
+    "id": "def-quimica",
+    "q": "Defineix: Energia química",
+    "qu": "Дай визначення: Хімічна енергія",
+    "answer": "És l’energia emmagatzemada en els materials i les substàncies.",
+    "answerUk": "Це енергія, запасена в матеріалах і речовинах.",
+    "points": [
+      [
+        "Emmagatzemada en materials o substàncies",
+        "Запасена в матеріалах або речовинах"
+      ]
+    ]
+  },
+  {
+    "id": "def-nuclear",
+    "q": "Defineix: Energia nuclear",
+    "qu": "Дай визначення: Ядерна енергія",
+    "answer": "És l’energia que hi ha al nucli dels àtoms.",
+    "answerUk": "Це енергія, яка міститься в ядрах атомів.",
+    "points": [
+      [
+        "Al nucli dels àtoms",
+        "У ядрах атомів"
+      ]
+    ]
+  },
+  {
+    "id": "def-electrica",
+    "q": "Defineix: Energia elèctrica",
+    "qu": "Дай визначення: Електрична енергія",
+    "answer": "És l’energia associada a l’electricitat.",
+    "answerUk": "Це енергія, пов’язана з електрикою.",
+    "points": [
+      [
+        "Associada a l’electricitat",
+        "Пов’язана з електрикою"
+      ]
+    ]
+  },
+  {
+    "id": "def-magnetica",
+    "q": "Defineix: Energia magnètica",
+    "qu": "Дай визначення: Магнітна енергія",
+    "answer": "És l’energia associada al magnetisme.",
+    "answerUk": "Це енергія, пов’язана з магнетизмом.",
+    "points": [
+      [
+        "Associada al magnetisme",
+        "Пов’язана з магнетизмом"
+      ]
+    ]
+  },
+  {
+    "id": "def-conservacio",
+    "q": "Defineix: La conservació de l’energia",
+    "qu": "Дай визначення: Збереження енергії",
+    "answer": "L’energia no es crea ni es destrueix; la quantitat total es conserva.",
+    "answerUk": "Енергія не виникає з нічого й не знищується; її загальна кількість зберігається.",
+    "points": [
+      [
+        "No es crea ni es destrueix",
+        "Не виникає з нічого й не знищується"
+      ],
+      [
+        "La quantitat total es conserva",
+        "Загальна кількість зберігається"
+      ]
+    ]
+  },
+  {
+    "id": "def-transformacio",
+    "q": "Defineix: La transformació de l’energia",
+    "qu": "Дай визначення: Перетворення енергії",
+    "answer": "És quan l’energia canvia de forma.",
+    "answerUk": "Це коли енергія змінює форму.",
+    "points": [
+      [
+        "Canvi de forma d’energia",
+        "Зміна форми енергії"
+      ]
+    ]
+  },
+  {
+    "id": "def-transferencia",
+    "q": "Defineix: La transferència d’energia",
+    "qu": "Дай визначення: Передавання енергії",
+    "answer": "És quan l’energia passa d’un objecte a un altre.",
+    "answerUk": "Це коли енергія переходить від одного предмета до іншого.",
+    "points": [
+      [
+        "Passa d’un objecte a un altre",
+        "Переходить від одного предмета до іншого"
+      ]
+    ]
+  },
+  {
+    "id": "def-transport",
+    "q": "Defineix: El transport d’energia",
+    "qu": "Дай визначення: Перенесення енергії",
+    "answer": "És quan l’energia passa d’un lloc a un altre.",
+    "answerUk": "Це коли енергія переходить з одного місця в інше.",
+    "points": [
+      [
+        "Passa d’un lloc a un altre",
+        "Переходить з одного місця в інше"
+      ]
+    ]
+  },
+  {
+    "id": "def-degradacio",
+    "q": "Defineix: La degradació de l’energia",
+    "qu": "Дай визначення: Деградація енергії",
+    "answer": "És quan l’energia es torna menys útil, però no desapareix.",
+    "answerUk": "Це коли енергія стає менш придатною для використання, але не зникає.",
+    "points": [
+      [
+        "L’energia és menys útil",
+        "Енергія менш придатна для використання"
+      ],
+      [
+        "No desapareix",
+        "Вона не зникає"
+      ]
+    ]
+  }
+];

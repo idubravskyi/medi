@@ -554,7 +554,7 @@ function climateTheory(si,li,step=0){
  const play=document.getElementById("theory-play");if(play)play.onclick=()=>start(si,li,0);
 }
 
-const L_ENERGY={id:"energy",t:"L’energia",tua:"Енергія",date:"27 nov.",rounds:["build","forms","check","write","vocab"].map(id=>({id}))};
+const L_ENERGY={id:"energy",t:"L’energia",tua:"Енергія",date:"27 nov.",rounds:["build","forms","check","write","definitions","vocab"].map(id=>({id}))};
 const SUBJECTS = [
   {id:"geo", t:"Geografia", tua:"Географія", cls:"geo", lessons:[L_PEN, L_REL, L_COST, L_RIUS, L_CLIMA]},
   {id:"ana", t:"Anatomia", tua:"Анатомія", cls:"ana", lessons:[L_URI, L_CIRC]},
@@ -988,5 +988,6 @@ function routePage(){
 window.addEventListener("popstate",()=>{routePage();revealTop()});
 window.addEventListener("hashchange",()=>{routePage();revealTop()});
 routePage();
+
 
 
