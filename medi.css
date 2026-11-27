@@ -300,3 +300,6 @@ body[data-lesson="circ"]{--lesson-art:url("assets/wallpapers/circulatori.webp")}
 .lesson-cover{width:104px;height:66px;object-fit:cover;border-radius:12px;flex:0 0 104px;border:1px solid var(--line)}
 .lesson-heading .lesson-cover{width:112px;height:70px;flex-basis:112px}
 @media(max-width:540px){.lesson-cover{width:64px;height:56px;flex-basis:64px}.lesson-heading .lesson-cover{display:none}}
+
+
+.subject.phy{background:#e3f1fa;color:#16465f}

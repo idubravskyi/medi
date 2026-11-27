@@ -554,9 +554,11 @@ function climateTheory(si,li,step=0){
  const play=document.getElementById("theory-play");if(play)play.onclick=()=>start(si,li,0);
 }
 
+const L_ENERGY={id:"energy",t:"L’energia",tua:"Енергія",date:"27 nov.",rounds:["build","forms","check","write","vocab"].map(id=>({id}))};
 const SUBJECTS = [
   {id:"geo", t:"Geografia", tua:"Географія", cls:"geo", lessons:[L_PEN, L_REL, L_COST, L_RIUS, L_CLIMA]},
-  {id:"ana", t:"Anatomia", tua:"Анатомія", cls:"ana", lessons:[L_URI, L_CIRC]}
+  {id:"ana", t:"Anatomia", tua:"Анатомія", cls:"ana", lessons:[L_URI, L_CIRC]},
+  {id:"phy",t:"Física",tua:"Фізика",cls:"phy",lessons:[L_ENERGY]}
 ];
 L_REL.rounds[0].items.forEach(it => it.map = it.m);   // relief map round uses two maps
 
@@ -586,6 +588,7 @@ function say(text){
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if(b){ e.stopPropagation(); say(b.dataset.say); } });
 const ICON = {
+  phy:`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#28708c"/><path d="M25 8L14 24h9l-4 12 14-19h-10z" fill="#ffde83"/></svg>`,
   geo:`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="var(--geo)"/><path d="M8 18c6-2 8 3 13 1s5-7 11-5M7 28c7 0 9-4 15-2s8 4 15 1" stroke="var(--surface)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`,
   ana:`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="var(--ana)"/><path d="M22 33s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z" fill="var(--surface)"/></svg>`
 };
@@ -614,7 +617,7 @@ function crumbs(parts){
   return `<div class="crumbs">${parts.map((p,i) => p.go ? `<button data-crumb="${i}">${p.t}</button>` : `<span>${p.t}</span>`).join(" <span>›</span> ")}</div>`;
 }
 function wireCrumbs(parts){ $screen.querySelectorAll("[data-crumb]").forEach(b => b.onclick = parts[+b.dataset.crumb].go); }
-const LESSON_ART = {"pen": "assets/wallpapers/peninsula.webp", "rel": "assets/wallpapers/relleu.webp", "cost": "assets/wallpapers/costes.webp", "rius": "assets/wallpapers/rius.webp", "clima": "assets/wallpapers/clima.webp", "uri": "assets/wallpapers/urinari.webp", "circ": "assets/wallpapers/circulatori.webp"};
+const LESSON_ART = {"energy":"energia-cover.svg","pen": "assets/wallpapers/peninsula.webp", "rel": "assets/wallpapers/relleu.webp", "cost": "assets/wallpapers/costes.webp", "rius": "assets/wallpapers/rius.webp", "clima": "assets/wallpapers/clima.webp", "uri": "assets/wallpapers/urinari.webp", "circ": "assets/wallpapers/circulatori.webp"};
 function subject(si){
   NAV = {s:si, l:null}; wall(null);
   const s = SUBJECTS[si];
@@ -918,9 +921,9 @@ function drawClimateVocab(){
    Stable lesson and round IDs keep the existing localStorage results. */
 const LESSON_FILES = {
  pen:"peninsula.html",rel:"relleu.html",cost:"costes.html",rius:"rius.html",
- clima:"clima.html",uri:"urinari.html",circ:"circulatori.html"
+ energy:"energia.html",clima:"clima.html",uri:"urinari.html",circ:"circulatori.html"
 };
-const SUBJECT_ROUTES={geo:"geografia",ana:"anatomia"};
+const SUBJECT_ROUTES={geo:"geografia",ana:"anatomia",phy:"fisica"};
 const PAGE_LESSON = document.body.dataset.lesson || "";
 const PAGE_LESSON_INDEX = SUBJECTS.flatMap((s,si)=>s.lessons.map((l,li)=>({si,li,l})))
  .find(x=>x.l.id===PAGE_LESSON);
@@ -985,4 +988,5 @@ function routePage(){
 window.addEventListener("popstate",()=>{routePage();revealTop()});
 window.addEventListener("hashchange",()=>{routePage();revealTop()});
 routePage();
+
 
