@@ -554,11 +554,12 @@ function climateTheory(si,li,step=0){
  const play=document.getElementById("theory-play");if(play)play.onclick=()=>start(si,li,0);
 }
 
+const L_ENERGY_USE={id:"energy-use",t:"L’energia 2: ús i medi ambient",tua:"Енергія 2: використання та довкілля",date:"6 des.",rounds:["build","forms","check","write","vocab"].map(id=>({id}))};
 const L_ENERGY={id:"energy",t:"L’energia",tua:"Енергія",date:"27 nov.",rounds:["build","forms","check","write","definitions","vocab"].map(id=>({id}))};
 const SUBJECTS = [
   {id:"geo", t:"Geografia", tua:"Географія", cls:"geo", lessons:[L_PEN, L_REL, L_COST, L_RIUS, L_CLIMA]},
   {id:"ana", t:"Anatomia", tua:"Анатомія", cls:"ana", lessons:[L_URI, L_CIRC]},
-  {id:"phy",t:"Física",tua:"Фізика",cls:"phy",lessons:[L_ENERGY]}
+  {id:"phy",t:"Física",tua:"Фізика",cls:"phy",lessons:[L_ENERGY,L_ENERGY_USE]}
 ];
 L_REL.rounds[0].items.forEach(it => it.map = it.m);   // relief map round uses two maps
 
@@ -617,7 +618,7 @@ function crumbs(parts){
   return `<div class="crumbs">${parts.map((p,i) => p.go ? `<button data-crumb="${i}">${p.t}</button>` : `<span>${p.t}</span>`).join(" <span>›</span> ")}</div>`;
 }
 function wireCrumbs(parts){ $screen.querySelectorAll("[data-crumb]").forEach(b => b.onclick = parts[+b.dataset.crumb].go); }
-const LESSON_ART = {"energy":"energia-cover.svg","pen": "assets/wallpapers/peninsula.webp", "rel": "assets/wallpapers/relleu.webp", "cost": "assets/wallpapers/costes.webp", "rius": "assets/wallpapers/rius.webp", "clima": "assets/wallpapers/clima.webp", "uri": "assets/wallpapers/urinari.webp", "circ": "assets/wallpapers/circulatori.webp"};
+const LESSON_ART = {"energy-use":"energia-us-cover.svg","energy":"energia-cover.svg","pen": "assets/wallpapers/peninsula.webp", "rel": "assets/wallpapers/relleu.webp", "cost": "assets/wallpapers/costes.webp", "rius": "assets/wallpapers/rius.webp", "clima": "assets/wallpapers/clima.webp", "uri": "assets/wallpapers/urinari.webp", "circ": "assets/wallpapers/circulatori.webp"};
 function subject(si){
   NAV = {s:si, l:null}; wall(null);
   const s = SUBJECTS[si];
@@ -921,7 +922,7 @@ function drawClimateVocab(){
    Stable lesson and round IDs keep the existing localStorage results. */
 const LESSON_FILES = {
  pen:"peninsula.html",rel:"relleu.html",cost:"costes.html",rius:"rius.html",
- energy:"energia.html",clima:"clima.html",uri:"urinari.html",circ:"circulatori.html"
+ "energy-use":"energia-us.html",energy:"energia.html",clima:"clima.html",uri:"urinari.html",circ:"circulatori.html"
 };
 const SUBJECT_ROUTES={geo:"geografia",ana:"anatomia",phy:"fisica"};
 const PAGE_LESSON = document.body.dataset.lesson || "";
